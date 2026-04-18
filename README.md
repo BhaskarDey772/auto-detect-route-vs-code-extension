@@ -196,3 +196,4 @@ HTTP requests are sent from the **VS Code extension host** (Node.js process), no
 ## License
 
 MIT
+# auto-detect-route-vs-code-extension
