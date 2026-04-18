@@ -1,0 +1,26 @@
+# Sensitive / environment files
+**/.env*
+**/*.pem
+**/*.key
+
+# Source — compiled output in out/ is what runs
+src/**
+
+# Dev tooling
+.vscode/**
+.vscode-test/**
+.gitignore
+.eslintrc.json
+tsconfig.json
+TECHNICAL.md
+
+# Build artefacts
+**/*.map
+**/*.vsix
+
+# npm CLI binaries — not needed at runtime
+node_modules/.bin/**
+
+# @typescript-eslint/parser is a separate ESLint integration package.
+# We only use typescript-estree directly, so parser can be excluded.
+node_modules/@typescript-eslint/parser/**

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+             style-src 'nonce-{{NONCE}}';
+             script-src 'nonce-{{NONCE}}';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Detect Route</title>
+  <link rel="stylesheet" nonce="{{NONCE}}" href="{{STYLE_URI}}" />
+</head>
+<body>
+
+  <!-- ─── Routes updated banner ──────────────────────────────── -->
+  <div id="routes-updated-banner" class="routes-updated-banner hidden">
+    <span>&#8635; Routes rescanned &mdash; </span>
+    <span id="routes-updated-count"></span>
+    <button id="dismiss-banner-btn" class="dismiss-btn">&#10005;</button>
+  </div>
+
+  <!-- ─── URL Bar ─────────────────────────────────────────── -->
+  <div class="url-bar">
+    <span id="method-badge" class="method-badge">GET</span>
+    <input id="url-preview" class="url-input" type="text"
+      placeholder="Select a route from the sidebar" />
+    <button id="reload-routes-btn" class="icon-btn" title="Reload Routes">&#8635;</button>
+    <button id="pin-btn" class="icon-btn" title="Pin this tab (keep it open when switching routes)">&#128204;</button>
+    <button id="open-vars-btn" class="vars-btn" title="Manage Variables ({{VAR}})">&#9674;</button>
+    <button id="send-btn" class="send-btn" disabled>Send</button>
+  </div>
+  <div id="var-warning" class="var-warning hidden"></div>
+  <div id="save-flash" class="save-flash hidden">&#10003; Saved</div>
+
+  <!-- ─── Source link ─────────────────────────────────────── -->
+  <div id="source-link" class="source-link hidden">
+    <span id="source-text"></span>
+    <button id="goto-source-btn" class="link-btn">Go to source ↗</button>
+  </div>
+
+  <!-- ─── Tabs: Params / Headers / Body ───────────────────── -->
+  <div class="tabs">
+    <button class="tab active" data-tab="params">Params</button>
+    <button class="tab" data-tab="headers">Headers</button>
+    <button class="tab" data-tab="body">Body</button>
+  </div>
+
+  <!-- ─── Params Panel ─────────────────────────────────────── -->
+  <div id="tab-params" class="tab-panel active">
+    <section id="path-params-section" class="param-section hidden">
+      <div class="section-label">Path Parameters</div>
+      <div id="path-params-list" class="params-list"></div>
+    </section>
+
+    <section class="param-section">
+      <div class="section-label">
+        Query Parameters
+        <button id="add-query-btn" class="add-btn">+ Add</button>
+      </div>
+      <div id="query-params-list" class="params-list">
+        <div class="empty-hint">No query parameters yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ─── Headers Panel ───────────────────────────────────── -->
+  <div id="tab-headers" class="tab-panel hidden">
+
+    <!-- Bearer token quick-set -->
+    <div class="bearer-section">
+      <div class="bearer-row">
+        <span class="bearer-prefix">Bearer</span>
+        <input id="bearer-token" class="bearer-input" type="text"
+          placeholder="Token or {{AUTH_TOKEN}}" autocomplete="off" />
+        <button id="clear-bearer-btn" class="remove-btn" title="Clear token">&#215;</button>
+      </div>
+      <div class="bearer-hint">Sets <code>Authorization: Bearer &lt;token&gt;</code> automatically</div>
+    </div>
+
+    <div class="section-label">
+      Custom Headers
+      <button id="add-header-btn" class="add-btn">+ Add</button>
+    </div>
+    <div id="headers-list" class="params-list">
+      <div class="empty-hint">No custom headers yet.</div>
+    </div>
+  </div>
+
+  <!-- ─── Body Panel ──────────────────────────────────────── -->
+  <div id="tab-body" class="tab-panel hidden">
+    <div class="body-toolbar">
+      <label class="checkbox-label">
+        <input type="checkbox" id="body-enabled" />
+        <span>Include body (JSON)</span>
+      </label>
+    </div>
+    <textarea id="body-editor" class="body-editor" placeholder='{\n  "key": "value"\n}'></textarea>
+    <div id="body-error" class="body-error hidden"></div>
+  </div>
+
+  <!-- ─── Response Area ────────────────────────────────────── -->
+  <div class="response-wrapper">
+    <div class="response-header">
+      <span class="response-title">Response</span>
+      <span id="response-meta" class="response-meta hidden"></span>
+    </div>
+
+    <div class="response-tabs">
+      <button class="resp-tab active" data-resp-tab="pretty">Pretty</button>
+      <button class="resp-tab" data-resp-tab="raw">Raw</button>
+      <button class="resp-tab" data-resp-tab="resp-headers">Headers</button>
+    </div>
+
+    <div id="resp-loading" class="resp-state hidden">
+      <div class="spinner"></div>
+      <span>Sending request…</span>
+    </div>
+
+    <div id="resp-empty" class="resp-state">
+      <span class="muted">Hit Send to see the response here.</span>
+    </div>
+
+    <div id="resp-error" class="resp-state hidden">
+      <span class="error-text" id="resp-error-text"></span>
+    </div>
+
+    <div id="resp-tab-pretty" class="resp-panel hidden">
+      <pre id="resp-pretty" class="resp-body"></pre>
+    </div>
+
+    <div id="resp-tab-raw" class="resp-panel hidden">
+      <pre id="resp-raw" class="resp-body"></pre>
+    </div>
+
+    <div id="resp-tab-resp-headers" class="resp-panel hidden">
+      <div id="resp-headers-list" class="resp-headers-list"></div>
+    </div>
+  </div>
+
+  <script nonce="{{NONCE}}" src="{{SCRIPT_URI}}"></script>
+</body>
+</html>

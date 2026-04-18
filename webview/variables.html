@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+             style-src 'nonce-{{NONCE}}';
+             script-src 'nonce-{{NONCE}}';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variables</title>
+  <link rel="stylesheet" nonce="{{NONCE}}" href="{{STYLE_URI}}" />
+</head>
+<body class="vars-body">
+
+  <div class="vars-header">
+    <div class="vars-title">
+      <span class="vars-icon">&#9674;</span>
+      Environment Variables
+    </div>
+    <div class="vars-subtitle">
+      Use <code class="var-chip">{{VARIABLE_NAME}}</code> anywhere in base URL, headers, body, or query params.
+    </div>
+  </div>
+
+  <div class="vars-toolbar">
+    <button id="add-var-btn" class="btn-primary">+ Add Variable</button>
+    <span id="save-status" class="save-status"></span>
+  </div>
+
+  <div id="vars-empty" class="vars-empty">
+    <div class="vars-empty-icon">&#9674;</div>
+    <div>No variables yet.</div>
+    <div class="vars-empty-hint">Click <strong>+ Add Variable</strong> to create one.</div>
+  </div>
+
+  <table id="vars-table" class="vars-table hidden">
+    <thead>
+      <tr>
+        <th class="col-enabled"></th>
+        <th class="col-name">Variable</th>
+        <th class="col-value">Value</th>
+        <th class="col-actions"></th>
+      </tr>
+    </thead>
+    <tbody id="vars-tbody"></tbody>
+  </table>
+
+  <div class="vars-hint">
+    <strong>Examples:</strong>
+    <span class="var-chip">{{BASE_URL}}</span>
+    <span class="var-chip">{{AUTH_TOKEN}}</span>
+    <span class="var-chip">{{API_KEY}}</span>
+    &nbsp;— disable a variable with the checkbox to temporarily exclude it.
+  </div>
+
+  <script nonce="{{NONCE}}" src="{{SCRIPT_URI}}"></script>
+</body>
+</html>

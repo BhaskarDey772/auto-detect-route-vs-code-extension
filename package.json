@@ -1,0 +1,199 @@
+{
+  "name": "auto-detect-route",
+  "displayName": "Auto Detect Route",
+  "description": "Auto-discover Express.js routes and test them in-editor — like an embedded Postman with zero setup.",
+  "version": "0.1.4",
+  "publisher": "BhaskarDey",
+  "icon": "media/logo.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BhaskarDey772/auto-detect-url.git"
+  },
+  "homepage": "https://github.com/BhaskarDey772/auto-detect-url#readme",
+  "bugs": {
+    "url": "https://github.com/BhaskarDey772/auto-detect-url/issues"
+  },
+  "keywords": [
+    "express",
+    "api",
+    "routes",
+    "rest",
+    "postman",
+    "http",
+    "nodejs",
+    "testing",
+    "debug"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing",
+    "Debuggers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "auto-detect-route",
+          "title": "Auto Detect Route",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "auto-detect-route": [
+        {
+          "id": "autoDetectRoute.routeView",
+          "name": "Routes",
+          "type": "tree",
+          "icon": "media/icon.svg",
+          "contextualTitle": "Express Routes"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "autoDetectRoute.refresh",
+        "title": "Refresh Routes",
+        "icon": "$(refresh)",
+        "category": "Auto Detect Route"
+      },
+      {
+        "command": "autoDetectRoute.openRoute",
+        "title": "Open in Request Panel",
+        "icon": "$(play)",
+        "category": "Auto Detect Route"
+      },
+      {
+        "command": "autoDetectRoute.goToSource",
+        "title": "Go to Source",
+        "icon": "$(go-to-file)",
+        "category": "Auto Detect Route"
+      },
+      {
+        "command": "autoDetectRoute.setBaseUrl",
+        "title": "Set Base URL",
+        "category": "Auto Detect Route"
+      },
+      {
+        "command": "autoDetectRoute.manageVariables",
+        "title": "Manage Variables",
+        "icon": "$(symbol-variable)",
+        "category": "Auto Detect Route"
+      },
+      {
+        "command": "autoDetectRoute.filterRoutes",
+        "title": "Search Routes",
+        "icon": "$(search)",
+        "category": "Auto Detect Route"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "autoDetectRoute.refresh",
+          "when": "view == autoDetectRoute.routeView",
+          "group": "navigation"
+        },
+        {
+          "command": "autoDetectRoute.manageVariables",
+          "when": "view == autoDetectRoute.routeView",
+          "group": "navigation"
+        },
+        {
+          "command": "autoDetectRoute.filterRoutes",
+          "when": "view == autoDetectRoute.routeView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "autoDetectRoute.goToSource",
+          "when": "viewItem == route",
+          "group": "navigation"
+        },
+        {
+          "command": "autoDetectRoute.openRoute",
+          "when": "viewItem == route",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Auto Detect Route",
+      "properties": {
+        "autoDetectRoute.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Base URL used when sending requests (e.g. http://localhost:3000)"
+        },
+        "autoDetectRoute.groupBy": {
+          "type": "string",
+          "enum": [
+            "file",
+            "method"
+          ],
+          "enumDescriptions": [
+            "Group routes by source file",
+            "Group routes by HTTP method"
+          ],
+          "default": "file",
+          "description": "How to group routes in the sidebar"
+        },
+        "autoDetectRoute.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/out/**",
+            "**/.git/**",
+            "**/.env*",
+            "**/*.pem",
+            "**/*.key",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.crt",
+            "**/.ssh/**",
+            "**/.aws/**",
+            "**/secrets/**"
+          ],
+          "description": "Glob patterns to exclude from route scanning. Sensitive files (.env, keys, certs) are always excluded regardless of this setting."
+        },
+        "autoDetectRoute.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically re-scan routes when a JS/TS file is saved"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@typescript-eslint/typescript-estree": "^8.0.0"
+  }
+}
